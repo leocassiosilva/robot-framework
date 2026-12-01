@@ -41,6 +41,10 @@ Capturar mensagem de sucesso
     Should Contain     ${mensagem}    successfully logged in
     Element Should Be Visible    link=Log out
 
+Fazer logout
+    Click Link    link=Log out
+    Wait Until Location Contains    practice-test-login    timeout=10s
+
 *** Test Cases ***
 TC01 - Acessar site e logar
     Abrindo o navegador e acessar site
@@ -48,7 +52,7 @@ TC01 - Acessar site e logar
     Escrever password
     Entrar no site
     Capturar mensagem de sucesso
-
+    Fazer logout
 TC02 - Acessar site e logar com usuário inválido
     Abrindo o navegador e acessar site
     Input Text    locator=username    text=invalid_user
