@@ -9,20 +9,37 @@ Test Teardown    Log    Finalizando teste
 Test Tags        Desafio
 
 *** Variables ***
-${username}    student
-${password}    Password123
-${url}         https://practicetestautomation.com/practice-test-login/
 
+#Constantes
+${USERNAME}    student
+${PASSWORD}    Password123
+${URL}         https://practicetestautomation.com/practice-test-login/
+${SELENIUM SPEED}    0.5s
 *** Keywords ***
 Abrindo o navegador e acessar site
-    Set Selenium Speed    value=0.5s
-    Open Browser    browser=chrome    url=${url}
+    Set Selenium Speed    value=${SELENIUM SPEED}
+    Open Browser    browser=chrome    url=${URL}
 Escrever username 
-    Input Text    locator=username    text=${username}
+    Input Text    locator=username    text=${USERNAME}
 Escrever password
-    Input Text    locator=password    text=${password}
+    Input Text    locator=password    text=${PASSWORD}
 Entrar no site
     Click Button    locator=submit
+Capturar mensagem de erro 
+    Wait Until Element Is Visible    id=error    timeout=5s
+    ${mensagem} =    Get Text    id=error
+    Log To Console    \nMensagem capturada: ${mensagem} 
+    should be equal    ${mensagem}    Your username is invalid! 
+
+Capturar mensagem de sucesso
+    Wait Until Location Contains    logged-in-successfully    timeout=10s
+    ${titulo}=      Get Text    css=h1.post-title
+    ${mensagem}=    Get Text    css=div.post-content strong
+    Log To Console    \nMensagem capturada: ${titulo} - ${mensagem}
+    Should Be Equal    ${titulo}    Logged In Successfully
+    Should Contain     ${mensagem}    Congratulations ${USERNAME}
+    Should Contain     ${mensagem}    successfully logged in
+    Element Should Be Visible    link=Log out
 
 *** Test Cases ***
 TC01 - Acessar site e logar
@@ -30,4 +47,11 @@ TC01 - Acessar site e logar
     Escrever username
     Escrever password
     Entrar no site
-    
+    Capturar mensagem de sucesso
+
+TC02 - Acessar site e logar com usuário inválido
+    Abrindo o navegador e acessar site
+    Input Text    locator=username    text=invalid_user
+    Escrever password
+    Entrar no site
+    Capturar mensagem de erro 
