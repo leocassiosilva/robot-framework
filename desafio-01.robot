@@ -15,10 +15,12 @@ ${USERNAME}    student
 ${PASSWORD}    Password123
 ${URL}         https://practicetestautomation.com/practice-test-login/
 ${SELENIUM SPEED}    0.5s
+${BROWSER}    chrome
+
 *** Keywords ***
 Abrindo o navegador e acessar site
     Set Selenium Speed    value=${SELENIUM SPEED}
-    Open Browser    browser=chrome    url=${URL}
+    Open Browser    browser=${BROWSER}    url=${URL}
 Escrever username 
     Input Text    locator=username    text=${USERNAME}
 Escrever password
@@ -59,3 +61,4 @@ TC02 - Acessar site e logar com usuário inválido
     Escrever password
     Entrar no site
     Capturar mensagem de erro 
+
