@@ -17,14 +17,17 @@ ${URL}         https://practicetestautomation.com/practice-test-login/
 ${SELENIUM SPEED}    0.5s
 ${BROWSER}    chrome
 
+#locators
+${INPUT_USERNAME}    username
+${INPUT_PASSWORD}    password
 *** Keywords ***
 Abrindo o navegador e acessar site
     Set Selenium Speed    value=${SELENIUM SPEED}
     Open Browser    browser=${BROWSER}    url=${URL}
 Escrever username 
-    Input Text    locator=username    text=${USERNAME}
+    Input Text    locator=${INPUT_USERNAME}    text=${USERNAME}
 Escrever password
-    Input Text    locator=password    text=${PASSWORD}
+    Input Text    locator=${INPUT_PASSWORD}    text=${PASSWORD}
 Entrar no site
     Click Button    locator=submit
 Capturar mensagem de erro 
